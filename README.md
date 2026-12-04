@@ -1,0 +1,3 @@
+# Sharp LOCC bounds
+
+Run `python3 check_protocol.py` for the exact Fourier reproduction, and `python3 check_weighted_filter.py` for the qutrit weighted-filter example. The general theorems are in the manuscript. The separate Lean replay proves the scalar gain and dual feasibility lemmas for the weighted filter, using Lean 4.33.1 and Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. Run `lake env lean /absolute/path/to/WeightedFilter.lean` from that pinned Mathlib project. A full LOCC/PPT formalization is outside that replay. Trureturing's earlier Fourier result is explicitly credited. Priority for the broader result remains provisional.

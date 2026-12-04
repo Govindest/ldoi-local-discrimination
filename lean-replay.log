@@ -1,0 +1,5 @@
+/Users/govindramanan/MathLab/research-state/scientific-frontier/fourier-ldoi-locc/WeightedFilter.lean:13:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Ldoi.weighted_filter_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ldoi.weighted_filter_dual' depends on axioms: [propext, Classical.choice, Quot.sound]

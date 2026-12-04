@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ket}[1]{|#1\rangle}
+\title{Sharp local discrimination bounds for orthonormal LDOI ensembles}
+\author{MathLab research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that the optimal success probability for distinguishing a uniform orthonormal locally diagonal orthogonally invariant basis by local operations and classical communication is at least $1/2$ in every dimension. We characterize equality. For balanced off-diagonal blocks, we give an exact formula and a finite-round protocol attaining the positive-partial-transpose upper bound of Johnston and Russo. The balanced Fourier case was previously solved by trureturing.
+\end{abstract}
+
+\section{Ensembles and statements}
+Let $n\ge2$. A basis of the form in Johnston and Russo's Definition~6 \cite{jr} consists of $n$ diagonal vectors $\sum_i u_{ki}\ket{ii}$, for a unitary $U=(u_{ki})$, and an orthonormal pair in each span of $\ket{ij},\ket{ji}$ for $i<j$. Labels are uniformly distributed. Set $M_i=\max_k|u_{ki}|^2$. Write $m_{ij}$ for the larger squared coefficient in the pair block; the two vectors have the same larger squared coefficient. A pair is balanced if $m_{ij}=1/2$. Denote by $P_{\rm loc}$ the optimal success over local operations and classical communication (LOCC) and by $P_{\rm ppt}$ its positive-partial-transpose relaxation.
+\begin{theorem}
+For all such bases, $P_{\rm loc}\ge1/2$. Equality holds exactly when every pair is balanced and each $M_i\le1/2$.
+\end{theorem}
+\begin{theorem}
+If every pair is balanced, then $P_{\rm loc}=P_{\rm ppt}$ and the common value is
+\[
+ \frac{n(n-1)/2+\sum_i c_i}{n^2}.
+\]
+If there are zero or at least two indices with $M_i\le1/2$, take $c_i=\max(M_i,1/2)$. If there is exactly one, say $\ell$, take $c_i=M_i$ for $i\ne\ell$ and $c_\ell=\max(M_\ell,1/(4\min_{i\ne\ell}M_i))$.
+\end{theorem}
+
+\section{Adaptive discrimination and equality}
+Use the pair-selection instrument from the prior Fourier solution \cite{prior}. Alice chooses a two-coordinate support $S$ with Kraus operator $P_S/\sqrt{n-1}$, where $P_S$ is the corresponding projector, and reports $S$. This instrument is complete because every coordinate occurs $n-1$ times. Bob tests membership in $S$. An off-diagonal input with block $\{i,j\}$ enters its matching branch with probability $1/(n-1)$. There Alice measures in the equal-amplitude basis, announces the sign, and Bob perfectly distinguishes the orthogonal conditional vectors. Indeed, for block vectors $(\alpha,\beta)$ and $(\gamma,\delta)$ the conditional inner product is $(\overline\alpha\gamma+\overline\beta\delta)/2=0$, for either sign. This is a two-coordinate instance of orthogonal-state discrimination \cite{walgate}. If the selected pair is different, Bob is outside the reported support. Coordinate readout followed by maximum-likelihood decoding gives conditional success $m_{ij}$, since the two orientations have complementary probabilities. Diagonal inputs may all be scored zero. Consequently
+\[
+ P_{\rm loc}\ge \frac1n + \frac{2(n-2)}{n^2(n-1)}\sum_{i<j}m_{ij}\ge \frac12 .
+\]
+For $n\ge3$ an unbalanced pair forces strict inequality.
+
+For balanced pairs use the coordinate readout baseline, which scores $n(n-1)/2$ summed over the off-diagonal inputs before prior normalization. Alice can choose singleton Kraus projectors on a subset and the uniform pair instrument on the complement if it has size $q\ge2$. Matched pairs add $q/2$ to the unscaled baseline, and a singleton at $i$ adds diagonal score $M_i$. Thus choosing one singleton with $M_i>1/2$ gives strict inequality. For $n=2$, reading both coordinates gives $(m_{12}+M_1)/2$, with $M_1=M_2$, so either type of strict imbalance suffices. The converse follows from the PPT upper bound below with all $c_i=1/2$. Fourier $U$ and balanced pairs attain equality in every dimension.
+
+\section{Exact balanced-block value}
+Johnston and Russo's Theorem~10 gives the upper bound in Theorem~2 for any $c_i\ge M_i$ with $c_i c_j\ge1/4$ for distinct indices. If all columns are above $1/2$, use all singleton branches. If there are at least two small columns, use the uniform pair instrument on them and singleton branches on the others. Their scores attain the asserted bound in both cases.
+
+For the remaining case let $h$ minimize $M_i$ over $i\ne\ell$, and put $m=M_h$. The stated dual parameters are feasible since $c_\ell m\ge1/4$. If $c_\ell=M_\ell$, use the coordinate readout. Otherwise put $t=1/(4m^2)$ and let Alice use a pair Kraus operator $\ket{\ell}\langle\ell|+\sqrt{t}\ket{h}\langle h|$, a singleton operator $\sqrt{1-t}\ket h\langle h|$, and the remaining singleton projectors. Squaring and summing gives the identity. On a pair match, absorbed local phases reduce the two filtered vectors to $(\ket{\ell h}\pm\sqrt{t}\ket{h\ell})/\sqrt2$. An equal-amplitude parity test gives unnormalized correct probability $(1+\sqrt{t})^2/4$ for each. Its unscaled gain over the fair-guess baseline is $\sqrt{t}$. On a miss, coordinate readout identifies the block and a fair choice gives the baseline. The other off-diagonal inputs keep their baseline. The lost diagonal score is $M_\ell+tm$. Hence the net gain is $\sqrt{t}-tm-M_\ell=1/(4m)-M_\ell$. This attains the dual upper bound.
+
+\section{Attribution and verification}
+The first theorem answers the uniform lower-bound question following Corollary~15 of \cite{jr}. The second proves tightness in the balanced-amplitude regime identified in the numerical remarks following Theorem~10, for the same uniform ensemble. It does not address general unbalanced PPT versus LOCC equality. The balanced Fourier result and the uniform pair instrument are credited to \cite{prior}; our exact Fourier replay independently reproduces that result. The weighted-filter replay checks the nontrivial three-dimensional instance $2491/4800$. The general statements use the written proof. Historical priority for the broader results remains provisional.
+
+MathLab identifies the project. AI systems contributed substantively to discovery, proof development, drafting, and internal verification. This manuscript is staged for review and has not undergone human peer review.
+\begin{thebibliography}{9}
+\bibitem{jr} N. Johnston and V. Russo, \emph{Distinguishability of locally diagonal orthogonally invariant quantum states}, \href{https://arxiv.org/abs/2604.12808}{arXiv:2604.12808v2}.
+\bibitem{prior} trureturing, \emph{The Fourier LDOI LOCC lower bound is not tight}, \href{https://www.trureturing.org/research/johnston-russo-2026-fourier-ldoi-locc-tightness/}{public solution and verification scope}.
+\bibitem{walgate} J. Walgate, A. J. Short, L. Hardy, and V. Vedral, \emph{Local distinguishability of multipartite orthogonal quantum states}, \href{https://arxiv.org/abs/quant-ph/0007098}{arXiv:quant-ph/0007098}.
+\end{thebibliography}
+\end{document}
